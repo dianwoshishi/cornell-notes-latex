@@ -1,0 +1,24 @@
+# LaTeX 编译中间产物
+*.aux
+*.log
+*.out
+*.upa
+*.upb
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# 时间戳账本（运行时状态，含本地时间，不随项目分发）
+*.timestamps
+*.tskeys
+
+# WorkBuddy 工作区数据
+.workbuddy/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

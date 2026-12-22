@@ -1,0 +1,46 @@
+% cornellnotes-cls.tex
+% 文档类（.cls）用法示例：单行 \documentclass 加载，无需 \usepackage
+% 用 XeLaTeX 编译两次（tikz remember picture + snotez 交叉引用）
+
+% 所有 cornellnotes 选项直接写在 \documentclass 的可选参数中；
+% 11pt/a4paper/UTF8 由 cornellnotes.cls 透传给基类 ctexart。
+\documentclass[
+  11pt, a4paper, UTF8,
+  leftmargin=50mm,
+  cuewidth=45mm,
+  cuesep=1mm,
+  summaryheight=55mm,
+  cuetitle=提示,
+  summarytitle=总结,
+  linewidth=0.6pt,
+  topmargin=5mm,
+  bottommargin=5mm,
+  rightmargin=5mm,
+  showcueline=true
+]{cornellnotes}
+
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+\cue{核心问题一：为什么需要 LaTeX 中转？核心问题一：为什么需要 LaTeX 中转？}
+这里写正文。提示会自动出现在左侧，并与当前正文位置对应。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段\cue{这是一个新的提示，新的日期}会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。
+
+继续写正文，不需要关心左侧栏的排版。
+\begin{summary}
+页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随时用 summary 写总结片段，多个片段会合并到本页总结框。页内可随
+\end{summary}
+好吧
+% 本页收尾：把收尾总结并入本页，并开新页
+\pagesummary{这一页收尾时补上的总结，会与上面的片段合并。}
+
+\cue{核心问题二：提示如何与正文对应？}
+在需要提示的位置插入 \texttt{\textbackslash cue\{...\}}。多个提示\cue{这是一个行内的提示}会自动上下错开，避免重叠。
+
+\cue{公式示例}正文中可以直接写公式：$E = mc^2$。
+
+% 最后一页收尾：无总结时写 \pagesummary 即可，本页总结框留白
+\pagesummary{第二页的总结。}
+
+\end{document}
